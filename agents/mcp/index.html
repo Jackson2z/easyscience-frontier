@@ -1,0 +1,47 @@
+<!doctype html>
+<!-- 由 build.py 和 content.json 生成。 -->
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f6f2">
+  <meta name="description" content="新版 MCP 新增服务端版本发现接口，并移除 Streamable HTTP 的协议级会话。">
+  <title>工具接入要核对客户端和服务端版本 ｜ EasyScience 前沿</title>
+  <link rel="icon" href="../../favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+  <link rel="stylesheet" href="../../styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="../../" aria-label="EasyScience 前沿首页"><img src="../../brand/easyscience-logo.png" height="28" alt="EasyScience"></a>
+      <nav class="main-nav" aria-label="主题章节">
+        <a href="../../research/">AI 与科研</a>
+        <a href="../../simulation/">AI 与模拟</a>
+        <a href="../">开源 Agent 进展</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="shell main">
+    <nav class="breadcrumbs" aria-label="当前位置"><a href="../../">前沿首页</a><span aria-hidden="true">/</span><a href="../">开源 Agent 进展</a><span aria-hidden="true">/</span><span aria-current="page">文章</span></nav>
+    <article class="reading">
+      <p class="eyebrow">开源 Agent 进展 · 第 2 / 2 篇</p>
+      <h1>工具接入要核对客户端和服务端版本</h1>
+      <p class="meta">MCP 规范 · GitHub Release <span aria-hidden="true">·</span> <time datetime="2026-07-28">2026-07-28</time></p>
+      <p class="lede">新版 MCP 新增服务端版本发现接口，并移除 Streamable HTTP 的协议级会话。</p>
+      <section><h2>规范改了什么</h2><p>这一版增加了 server/discover，用来发现服务端支持的协议版本和能力。Streamable HTTP 不再使用协议级会话；需要跨请求保留状态的工具，要显式传递服务端发出的状态句柄。</p></section>
+      <section><h2>升级时先验证什么</h2><p>先确认客户端和服务端支持同一规范版本，再用一个需要跨请求状态的真实工具跑完整流程。仅能列出工具，不等于原有工作流已经兼容。</p></section>
+      <section class="original"><h2>查看原文</h2><a href="https://github.com/modelcontextprotocol/modelcontextprotocol/releases/tag/2026-07-28">MCP 2026-07-28 规范发布说明 <span aria-hidden="true">↗</span></a></section>
+      <nav class="reading-nav" aria-label="继续阅读"><a href="../openhands/"><span class="meta">← 上一篇</span>长会话的费用和历史记录怎么管</a><a href="../"><span class="meta">章节目录</span>返回开源 Agent 进展</a></nav>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <a href="../../">前沿选读</a>
+      <a href="https://easyscience.top/">返回 EasyScience 官网</a>
+    </div>
+  </footer>
+</body>
+</html>

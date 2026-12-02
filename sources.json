@@ -1,0 +1,21 @@
+{
+  "lookback_days": 7,
+  "github_releases": [
+    "OpenHands/OpenHands",
+    "SWE-agent/mini-swe-agent",
+    "huggingface/smolagents",
+    "modelcontextprotocol/modelcontextprotocol"
+  ],
+  "arxiv_feeds": [
+    {
+      "section": "research",
+      "category": "cs.AI",
+      "terms": ["scientific discovery", "research agent", "automated research", "ai scientist", "paper reproduction"]
+    },
+    {
+      "section": "simulation",
+      "category": "physics.flu-dyn",
+      "terms": ["foundation model", "neural operator", "surrogate model", "machine learning", "data-driven"]
+    }
+  ]
+}

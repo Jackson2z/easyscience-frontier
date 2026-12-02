@@ -1,0 +1,37 @@
+name: 前沿选题收集
+
+on:
+  schedule:
+    - cron: '17 1 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: frontier-sources
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    name: 收集公开发布与论文
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: 校验博客页面与内容源
+        run: python3 build.py --check
+      - name: 生成候选清单
+        run: python3 collect.py --output "$RUNNER_TEMP/frontier-candidates.json"
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - name: 保留候选及失败明细
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: frontier-candidates
+          path: ${{ runner.temp }}/frontier-candidates.json
+          retention-days: 14
+          if-no-files-found: error

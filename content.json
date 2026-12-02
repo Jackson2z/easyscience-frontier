@@ -1,0 +1,101 @@
+[
+  {
+    "id": "research",
+    "title": "AI 与科研",
+    "description": "从论文复现到自动化实验室，读懂科研智能体的实验设计与评价方法。",
+    "articles": [
+      {
+        "id": "replica",
+        "title": "把复现实验变成 AI 的训练任务",
+        "date": "2026-08-13",
+        "credit": "Damon Falck 等 · arXiv 预印本",
+        "summary": "Replica 将论文复现转成可评分的任务，用来训练及评估科研智能体。",
+        "source": "https://arxiv.org/abs/2608.13331",
+        "source_title": "Training AI Scientists to Replicate Research",
+        "sections": [
+          ["论文做了什么", "团队构建了论文复现任务集 Replica。科研智能体 Faraday 可以调用编程代理，在复现时处理论文没有交代清楚的细节。研究者用评分量规评估复现质量，并报告了在留出任务上的性能提升。"],
+          ["怎么读这个结果", "先看评分量规覆盖了什么：实验配置能否回查、结果能否与原文对照、失败原因能否定位。留出任务上的成绩，说明了模型在这套任务和评分规则中的表现，不能直接外推成它能完成开放式科研。"]
+        ]
+      },
+      {
+        "id": "ai-scientists",
+        "title": "科研智能体还需要串起哪些环节",
+        "date": "2026-08-14",
+        "credit": "Ross D. King · arXiv 观点文章",
+        "summary": "从自动化实验室的历史出发，文章讨论如何把假设、实验和判断连接起来。",
+        "source": "https://arxiv.org/abs/2608.14407",
+        "source_title": "The Past and Future of AI Scientists",
+        "sections": [
+          ["作者提出了什么", "King 回顾了自动化实验室的早期工作，认为科研智能体的下一步是把提出假设、设计实验、解释数据和修正判断连起来。这是对研究方向的判断，不是论文新做的对照实验。"],
+          ["工作流怎么借鉴", "设计科研流程时，可以从一个具体问题入手：以后能不能回查某次判断用了哪些证据，某项实验使用了哪个配置，以及结果出来后哪些假设被改了。比起只记录最终答案，这些记录更便于复核。"]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "simulation",
+    "title": "AI 与模拟",
+    "description": "看代理模型怎样做预测，以及结果怎样与数值求解或真实实验对照。",
+    "articles": [
+      {
+        "id": "walrus",
+        "title": "一个模型怎样学习多种流体动力学",
+        "date": "2026-07-05",
+        "credit": "Michael McCabe 等 · arXiv · 修订版",
+        "summary": "Walrus 从多种连续介质模拟数据中学习，并分别评估短期和长期预测。",
+        "source": "https://arxiv.org/abs/2511.15684",
+        "source_title": "Walrus: A Cross-Domain Foundation Model for Continuum Dynamics",
+        "sections": [
+          ["论文做了什么", "Walrus 在来自多个领域的连续介质模拟数据上预训练，比较模型对下游任务的适应能力，也比较短期预测和长时滚动预测。"],
+          ["模拟验收怎么做", "一步预测误差小，不代表连续推进很多步也稳定。读这项工作时，可以把短期误差、长时误差累积和新场景适应性分开看，再按自己的目标工况选择对照。"]
+        ]
+      },
+      {
+        "id": "laboratory-turbulence",
+        "title": "让模拟训练的模型接受实验数据检验",
+        "date": "2026-05-31",
+        "credit": "Payel Mukhopadhyay 等 · arXiv 预印本",
+        "summary": "研究者用瑞利–泰勒不稳定性实验，检验仅用数值模拟微调的 Walrus。",
+        "source": "https://arxiv.org/abs/2606.01470",
+        "source_title": "Emergent Transfer of a Physics Foundation Model from Simulation to Laboratory Turbulence",
+        "sections": [
+          ["怎么从模拟走到实测", "研究者只用直接数值模拟数据微调 Walrus，再用瑞利–泰勒不稳定性实验检验混合层增长。作者报告模型在这个实验设置中的混合增长率进入了观测范围。"],
+          ["这个结果能说明什么", "它提供了用独立实测量检验模拟代理模型的案例。实验复现时要明确初始条件、测量量和比较区间，不能把一个装置或工况的结果推广到所有湍流。"]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "agents",
+    "title": "开源 Agent 进展",
+    "description": "跟踪值得留意的工具版本与协议变化，附上原始发布说明。",
+    "articles": [
+      {
+        "id": "openhands",
+        "title": "长会话的费用和历史记录怎么管",
+        "date": "2026-11-29",
+        "credit": "OpenHands v1.47.0 · GitHub Release",
+        "summary": "OpenHands 改进了费用归属展示，并隔离对话历史中损坏的单条记录。",
+        "source": "https://github.com/OpenHands/OpenHands/releases/tag/v1.47.0",
+        "source_title": "OpenHands v1.47.0 发布说明",
+        "sections": [
+          ["版本改了什么", "发布说明记录了两项和长期使用相关的修复：用量面板能更清楚地展示费用归属，历史列表会隔离损坏的对话记录。"],
+          ["可以验收什么", "试用 Agent 工具时，除了确认任务能跑通，还可以检查两件事：账单能否追溯到对应任务，以及某条历史记录打不开时，是否还能访问其他会话。"]
+        ]
+      },
+      {
+        "id": "mcp",
+        "title": "工具接入要核对客户端和服务端版本",
+        "date": "2026-07-28",
+        "credit": "MCP 规范 · GitHub Release",
+        "summary": "新版 MCP 新增服务端版本发现接口，并移除 Streamable HTTP 的协议级会话。",
+        "source": "https://github.com/modelcontextprotocol/modelcontextprotocol/releases/tag/2026-07-28",
+        "source_title": "MCP 2026-07-28 规范发布说明",
+        "sections": [
+          ["规范改了什么", "这一版增加了 server/discover，用来发现服务端支持的协议版本和能力。Streamable HTTP 不再使用协议级会话；需要跨请求保留状态的工具，要显式传递服务端发出的状态句柄。"],
+          ["升级时先验证什么", "先确认客户端和服务端支持同一规范版本，再用一个需要跨请求状态的真实工具跑完整流程。仅能列出工具，不等于原有工作流已经兼容。"]
+        ]
+      }
+    ]
+  }
+]
