@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>前沿 ｜ easyscience</title>
+  <meta name="description" content="阅读 AI 科研与物理模拟的前沿论文，跟踪开源 Agent 的版本和工具协议更新。">
+  <meta name="theme-color" content="#f7f6f2">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="前沿 ｜ easyscience">
+  <meta property="og:description" content="AI 科研、物理模拟和开源 Agent 的前沿选读。">
+  <meta property="og:locale" content="zh_CN">
+  <link rel="icon" href="./favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" sizes="any">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png" sizes="180x180">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body class="page-frontier">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand brand-logo" href="https://easyscience.top/"><img src="./brand/easyscience-logo.png" alt="EasyScience" height="24"></a>
+      <nav class="main-nav" aria-label="页面导航">
+        <a href="./" aria-current="page">前沿</a>
+        <a href="https://easyscience.top/#join">加入社区</a>
+        <a href="https://easyscience.top/downloads/">下载</a>
+        <a href="https://easyscience.top/login/">登录</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="home-section" id="frontier" aria-labelledby="frontier-title">
+      <div class="shell">
+        <div class="frontier-cover">
+          <div>
+            <h1 id="frontier-title">前沿选读</h1>
+            <p class="lede">AI 怎样复现实验？模拟数据训练出的模型能否用于实测？这里选读值得细看的研究，也追踪开源 Agent 的重要更新。</p>
+            <nav class="frontier-topics" aria-label="前沿主题">
+              <a href="#research-title">AI 与科研</a>
+              <a href="#simulation-title">AI 与模拟</a>
+              <a href="#open-source-title">开源进展</a>
+            </nav>
+          </div>
+          <figure>
+            <img src="./assets/wind-tunnel.webp" width="1120" height="803" alt="八英尺高速风洞的试验段内部，中央可见模型支架">
+            <figcaption>八英尺高速风洞试验段。<a href="https://images.nasa.gov/details/LRC-1957-B701_P-00959">影像：NASA／NACA</a></figcaption>
+          </figure>
+        </div>
+        <div class="frontier-grid">
+          <section class="paper-group" aria-labelledby="research-title">
+            <h2 id="research-title">AI 与科研</h2>
+            <article class="paper">
+              <p class="paper-meta">Damon Falck 等 · arXiv 预印本 · <time datetime="2026-08-13">2026-08-13</time></p>
+              <h3>把复现实验变成 AI 的训练任务</h3>
+              <p>Replica 把论文复现转成可以评分的任务，用来训练科研智能体。团队在留出的复现任务上报告了性能提升。读这项工作的关键，是看评分有没有覆盖实验配置、结果和失败原因。</p>
+              <a class="paper-source" href="https://arxiv.org/abs/2608.13331"><span lang="en">Training AI Scientists to Replicate Research</span><span aria-hidden="true">↗</span></a>
+            </article>
+            <article class="paper">
+              <p class="paper-meta">Ross D. King · arXiv 观点文章 · <time datetime="2026-08-14">2026-08-14</time></p>
+              <h3>科研智能体还需要串起哪些环节</h3>
+              <p>King 回顾自动化实验室的研究，提出下一步是把提出假设、设计实验、解释数据和修正判断连起来。对科研工作流而言，能回查每次判断用了什么证据，同样重要。</p>
+              <a class="paper-source" href="https://arxiv.org/abs/2608.14407"><span lang="en">The Past and Future of AI Scientists</span><span aria-hidden="true">↗</span></a>
+            </article>
+          </section>
+          <section class="paper-group" aria-labelledby="simulation-title">
+            <h2 id="simulation-title">AI 与模拟</h2>
+            <article class="paper">
+              <p class="paper-meta">Michael McCabe 等 · arXiv · <time datetime="2026-07-05">2026-07-05</time> 修订</p>
+              <h3>一个模型怎样学习多种流体动力学</h3>
+              <p>Walrus 在来自多个领域的连续介质模拟上训练，并比较短期预测和长时滚动预测。读这组实验时，可以分别看模型怎样适应新任务，以及误差会不会随预测时间累积。</p>
+              <a class="paper-source" href="https://arxiv.org/abs/2511.15684"><span lang="en">Walrus: A Cross-Domain Foundation Model for Continuum Dynamics</span><span aria-hidden="true">↗</span></a>
+            </article>
+            <article class="paper">
+              <p class="paper-meta">Payel Mukhopadhyay 等 · arXiv 预印本 · <time datetime="2026-05-31">2026-05-31</time></p>
+              <h3>让模拟训练的模型接受实验数据检验</h3>
+              <p>研究者只用直接数值模拟数据微调 Walrus，再用瑞利–泰勒不稳定性实验检验混合层增长。论文报告了这个实验设置中的迁移结果，提供了用实测量检验模拟代理模型的一个案例。</p>
+              <a class="paper-source" href="https://arxiv.org/abs/2606.01470"><span lang="en">Emergent Transfer of a Physics Foundation Model from Simulation to Laboratory Turbulence</span><span aria-hidden="true">↗</span></a>
+            </article>
+          </section>
+        </div>
+        <section class="paper-group open-source" aria-labelledby="open-source-title">
+          <h2 id="open-source-title">AI Agent 开源进展</h2>
+          <div class="frontier-grid">
+            <article class="release">
+              <p class="paper-meta">OpenHands v1.47.0 · GitHub Release · <time datetime="2026-11-29">2026-11-29</time></p>
+              <h3>长会话的费用和历史记录怎么管</h3>
+              <p>这个版本改进了用量面板的费用归属展示，也会隔离对话历史里的损坏记录。评估 Agent 工具时，可以把费用能否追溯、单条会话失败会不会影响其他会话，一起列入验收。</p>
+              <a class="paper-source" href="https://github.com/OpenHands/OpenHands/releases/tag/v1.47.0"><span>查看 OpenHands 发布说明</span><span aria-hidden="true">↗</span></a>
+            </article>
+            <article class="release">
+              <p class="paper-meta">MCP 规范 · GitHub Release · <time datetime="2026-07-28">2026-07-28</time></p>
+              <h3>工具接入要核对客户端和服务端版本</h3>
+              <p>新版 MCP 为工具服务增加版本发现接口，并移除了 Streamable HTTP 的协议级会话。升级 Agent 的工具接入时，可以先确认两端支持的规范版本，再验证跨请求状态怎样保存。</p>
+              <a class="paper-source" href="https://github.com/modelcontextprotocol/modelcontextprotocol/releases/tag/2026-07-28"><span>查看 MCP 规范发布说明</span><span aria-hidden="true">↗</span></a>
+            </article>
+          </div>
+        </section>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <span class="brand brand-sm"><img src="./brand/easyscience-logo.png" alt="EasyScience" height="16"></span>
+      <nav class="footer-nav" aria-label="站点链接">
+        <a href="https://easyscience.top/#join">加入社区</a>
+        <a href="https://easyscience.top/login/">登录</a>
+        <a href="https://easyscience.top/downloads/">下载</a>
+      </nav>
+      <p class="copy">© <span data-year>2026</span> easyscience</p>
+    </div>
+  </footer>
+</body>
+</html>
